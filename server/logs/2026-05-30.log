@@ -1,0 +1,12 @@
+{"id":"1780120447339-y1xe1a","timestamp":"2026-05-30T05:54:07.339Z","method":"GET","targetUrl":"https://httpbin.org/get","status":"success","statusCode":200}
+{"id":"1780120457045-2kzuqz","timestamp":"2026-05-30T05:54:17.045Z","method":"POST","targetUrl":"https://httpbin.org/post","status":"success","statusCode":200}
+{"id":"1780120469428-y07f2j","timestamp":"2026-05-30T05:54:29.428Z","method":"GET","targetUrl":"https://httpbin.org/status/500","status":"failed","statusCode":500}
+{"id":"test-replay","timestamp":"2026-05-30T05:54:47.243Z","method":"GET","targetUrl":"https://httpbin.org/get","status":"replay-success","statusCode":200}
+{"id":"1780120898133-jvj6tr","timestamp":"2026-05-30T06:01:38.133Z","method":"POST","targetUrl":"https://httpbin.org/post","status":"success","statusCode":200}
+{"id":"1780120946038-sm6iwh","timestamp":"2026-05-30T06:02:26.038Z","method":"POST","targetUrl":"https://httpbin.org/post","status":"success","statusCode":200}
+{"id":"1780120948046-evbeq3","timestamp":"2026-05-30T06:02:28.046Z","method":"GET","targetUrl":"https://expired.badssl.com/","status":"success","statusCode":200}
+{"id":"1780121985266-nwqho3","timestamp":"2026-05-30T06:19:45.266Z","method":"GET","targetUrl":"https://httpbin.org/headers","status":"success","statusCode":200}
+{"id":"1780122017521-4054fs","timestamp":"2026-05-30T06:20:17.521Z","method":"GET","targetUrl":"https://httpbin.org/get","status":"success","statusCode":200}
+{"id":"1780122021702-xefs3y","timestamp":"2026-05-30T06:20:21.702Z","method":"GET","targetUrl":"https://httpbin.org/get","status":"success","statusCode":200}
+{"id":"1780122024147-hf1vvz","timestamp":"2026-05-30T06:20:24.147Z","method":"GET","targetUrl":"https://httpbin.org/get","status":"success","statusCode":200}
+{"id":"1780122032213-ll4gr8","timestamp":"2026-05-30T06:20:32.213Z","method":"GET","targetUrl":"https://httpbin.org/get","status":"success","statusCode":200}

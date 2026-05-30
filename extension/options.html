@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CORS Proxy Helper - Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 40px; min-height: 100vh; }
+    .container { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 22px; color: #00d4ff; margin-bottom: 24px; }
+    h2 { font-size: 16px; color: #00d4ff; margin-bottom: 16px; }
+    .section { background: #16213e; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; padding: 10px 14px; border: 1px solid #333; border-radius: 6px; background: #0f1624; color: #e0e0e0; font-size: 14px; outline: none; }
+    .field input:focus { border-color: #00d4ff; }
+    .field .hint { font-size: 11px; color: #666; margin-top: 4px; }
+    .row { display: flex; gap: 16px; }
+    .row .field { flex: 1; }
+    button { padding: 10px 24px; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; background: #00d4ff; color: #1a1a2e; font-weight: 600; transition: opacity .15s; }
+    button:hover { opacity: .85; }
+    button.secondary { background: #333; color: #e0e0e0; }
+    button.danger { background: #ff5252; color: #fff; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .msg { margin-top: 12px; padding: 8px 12px; border-radius: 4px; font-size: 13px; display: none; }
+    .msg.ok { display: block; background: rgba(0,230,118,.15); color: #00e676; }
+    .msg.err { display: block; background: rgba(255,82,82,.15); color: #ff5252; }
+    .api-list { list-style: none; }
+    .api-list li { padding: 6px 0; font-size: 13px; border-bottom: 1px solid #222; }
+    .api-list li code { background: #0f1624; padding: 2px 6px; border-radius: 3px; color: #ff9800; }
+    .switch { display: flex; align-items: center; gap: 10px; }
+    .switch input { width: auto; }
+    textarea { width: 100%; min-height: 160px; padding: 12px; border: 1px solid #333; border-radius: 6px; background: #0f1624; color: #e0e0e0; font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; outline: none; resize: vertical; white-space: pre; }
+    textarea:focus { border-color: #00d4ff; }
+    .editor-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .editor-label .title { font-size: 14px; color: #aaa; }
+    .editor-label .hint { font-size: 11px; color: #666; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #333; }
+    .tab { padding: 8px 16px; cursor: pointer; color: #888; border-bottom: 2px solid transparent; font-size: 13px; }
+    .tab.active { color: #00d4ff; border-bottom-color: #00d4ff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stat-card { background: #0f1624; padding: 12px; border-radius: 6px; text-align: center; }
+    .stat-value { font-size: 24px; font-weight: bold; color: #00d4ff; }
+    .stat-label { font-size: 11px; color: #888; margin-top: 4px; }
+    .code-example { background: #0f1624; padding: 12px; border-radius: 4px; font-family: 'Consolas', 'Monaco', monospace; font-size: 11px; white-space: pre-wrap; color: #a0a0a0; margin-top: 8px; }
+    .code-example b { color: #ff9800; }
+    .code-example i { color: #00e676; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CORS Proxy Helper - Dashboard</h1>
+
+    <div class="section">
+      <h2>Proxy Server</h2>
+      <div class="row">
+        <div class="field">
+          <label>Proxy Server URL</label>
+          <input type="text" id="proxyUrl" placeholder="http://localhost:9900">
+          <div class="hint">The URL of your local CORS proxy server</div>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button id="saveProxyBtn">Save &amp; Test</button>
+        </div>
+      </div>
+      <div class="msg" id="proxyMsg"></div>
+    </div>
+
+    <div class="section">
+      <h2>Request/Response Scripts</h2>
+      <div class="field switch">
+        <input type="checkbox" id="scriptsEnabled">
+        <label for="scriptsEnabled" style="margin:0;color:#e0e0e0;">Enable custom scripts execution</label>
+      </div>
+      <div class="tabs">
+        <div class="tab active" data-tab="onRequest">On Request</div>
+        <div class="tab" data-tab="onResponse">On Response</div>
+        <div class="tab" data-tab="examples">Examples</div>
+      </div>
+      <div class="tab-content active" id="tab-onRequest">
+        <div class="editor-label">
+          <span class="title">Request Modification Script</span>
+          <span class="hint">Runs before the request is sent</span>
+        </div>
+        <textarea id="onRequestScript" placeholder="// Modify request before sending
+// Available: request.url, request.method, request.headers, request.body
+// Use setHeader(name, value), removeHeader(name), setBody(newBody)"></textarea>
+      </div>
+      <div class="tab-content" id="tab-onResponse">
+        <div class="editor-label">
+          <span class="title">Response Modification Script</span>
+          <span class="hint">Runs after response is received</span>
+        </div>
+        <textarea id="onResponseScript" placeholder="// Modify response before returning
+// Available: request.*, response.statusCode, response.headers, response.body
+// Use setStatusCode(code), setResponseHeader(k, v), setResponseBody(newBody)"></textarea>
+      </div>
+      <div class="tab-content" id="tab-examples">
+        <div class="editor-label"><span class="title">Script Examples</span></div>
+        <div class="code-example"><b>// Add a custom header to all requests
+</b>setHeader(<i>"X-Custom-Token"</i>, <i>"my-secret-token"</i>);
+
+<b>// Modify request body (JSON)
+</b>const json = JSON.parse(request.body.toString());
+json.userId = <i>"12345"</i>;
+setBody(Buffer.from(JSON.stringify(json)));
+
+<b>// Log response status
+</b>console.log(<i>"Status:"</i>, response.statusCode);
+
+<b>// Add CORS headers to response
+</b>setResponseHeader(<i>"X-Custom"</i>, <i>"modified"</i>);</div>
+      </div>
+      <div style="margin-top: 16px;">
+        <button id="saveScriptsBtn">Save Scripts</button>
+        <button class="secondary" id="loadScriptsBtn">Load Current</button>
+      </div>
+      <div class="msg" id="scriptsMsg"></div>
+    </div>
+
+    <div class="section">
+      <h2>Rate Limiting</h2>
+      <div class="field switch">
+        <input type="checkbox" id="rateLimitEnabled">
+        <label for="rateLimitEnabled" style="margin:0;color:#e0e0e0;">Enable rate limiting</label>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Max Requests per Minute</label>
+          <input type="number" id="maxPerMin" value="100" min="1">
+        </div>
+        <div class="field">
+          <label>Max Burst Requests</label>
+          <input type="number" id="maxBurst" value="20" min="1">
+        </div>
+      </div>
+      <div class="field">
+        <label>IP Whitelist (comma separated)</label>
+        <input type="text" id="whitelist" value="127.0.0.1,::1">
+        <div class="hint">These IPs bypass rate limiting</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="activeClients">-</div>
+          <div class="stat-label">Active Clients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="rateLimit">-</div>
+          <div class="stat-label">Limit/min</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="burstLimit">-</div>
+          <div class="stat-label">Burst Limit</div>
+        </div>
+      </div>
+      <div style="margin-top: 16px;">
+        <button id="saveRateBtn">Save Configuration</button>
+        <button class="secondary" id="refreshRateBtn">Refresh Stats</button>
+      </div>
+      <div class="msg" id="rateMsg"></div>
+    </div>
+
+    <div class="section">
+      <h2>API Reference</h2>
+      <ul class="api-list">
+        <li><code>GET /proxy?url=&lt;target&gt;</code> — Forward request with CORS headers</li>
+        <li><code>POST /proxy?url=&lt;target&gt;</code> — Forward POST/PUT/DELETE request</li>
+        <li><code>POST /replay</code> — Replay a failed request</li>
+        <li><code>GET /failed</code> — List all failed requests</li>
+        <li><code>GET /scripts</code> — Get current scripts configuration</li>
+        <li><code>POST /scripts</code> — Update scripts (onRequest, onResponse, enabled)</li>
+        <li><code>GET /ratelimit</code> — Get rate limit configuration and stats</li>
+        <li><code>POST /ratelimit</code> — Update rate limit configuration</li>
+        <li><code>GET /health</code> — Health check endpoint</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const proxyUrlInput = document.getElementById("proxyUrl");
+    const saveProxyBtn = document.getElementById("saveProxyBtn");
+    const proxyMsg = document.getElementById("proxyMsg");
+
+    const scriptsEnabled = document.getElementById("scriptsEnabled");
+    const onRequestScript = document.getElementById("onRequestScript");
+    const onResponseScript = document.getElementById("onResponseScript");
+    const saveScriptsBtn = document.getElementById("saveScriptsBtn");
+    const loadScriptsBtn = document.getElementById("loadScriptsBtn");
+    const scriptsMsg = document.getElementById("scriptsMsg");
+
+    const rateLimitEnabled = document.getElementById("rateLimitEnabled");
+    const maxPerMin = document.getElementById("maxPerMin");
+    const maxBurst = document.getElementById("maxBurst");
+    const whitelist = document.getElementById("whitelist");
+    const saveRateBtn = document.getElementById("saveRateBtn");
+    const refreshRateBtn = document.getElementById("refreshRateBtn");
+    const rateMsg = document.getElementById("rateMsg");
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    chrome.storage.local.get("proxyUrl", (data) => {
+      proxyUrlInput.value = data.proxyUrl || "http://localhost:9900";
+      loadCurrentScripts();
+      loadCurrentRate();
+    });
+
+    saveProxyBtn.addEventListener("click", () => {
+      const url = proxyUrlInput.value.trim().replace(/\/+$/, "");
+      chrome.storage.local.set({ proxyUrl: url }, () => {
+        proxyMsg.className = "msg ok";
+        proxyMsg.textContent = "Proxy URL saved!";
+        setTimeout(() => { proxyMsg.className = "msg"; }, 2000);
+      });
+    });
+
+    function showMsg(el, type, text) {
+      el.className = "msg " + type;
+      el.textContent = text;
+      setTimeout(() => { el.className = "msg"; }, 3000);
+    }
+
+    function loadCurrentScripts() {
+      chrome.runtime.sendMessage({ type: "GET_SCRIPTS" }, (res) => {
+        if (res && res.success) {
+          scriptsEnabled.checked = res.data.enabled;
+          onRequestScript.value = res.data.onRequest || "";
+          onResponseScript.value = res.data.onResponse || "";
+        }
+      });
+    }
+
+    loadScriptsBtn.addEventListener("click", loadCurrentScripts);
+
+    saveScriptsBtn.addEventListener("click", () => {
+      const payload = {
+        enabled: scriptsEnabled.checked,
+        onRequest: onRequestScript.value,
+        onResponse: onResponseScript.value,
+      };
+      chrome.runtime.sendMessage({ type: "SET_SCRIPTS", payload }, (res) => {
+        if (res && res.success) {
+          showMsg(scriptsMsg, "ok", "Scripts saved successfully!");
+        } else {
+          showMsg(scriptsMsg, "err", res.error || "Failed to save scripts");
+        }
+      });
+    });
+
+    function loadCurrentRate() {
+      chrome.runtime.sendMessage({ type: "GET_RATELIMIT" }, (res) => {
+        if (res && res.success) {
+          rateLimitEnabled.checked = res.data.enabled;
+          maxPerMin.value = res.data.maxRequestsPerMinute || 100;
+          maxBurst.value = res.data.maxBurst || 20;
+          whitelist.value = (res.data.whitelist || []).join(",");
+          document.getElementById("activeClients").textContent = res.data.activeClients || 0;
+          document.getElementById("rateLimit").textContent = res.data.maxRequestsPerMinute || "-";
+          document.getElementById("burstLimit").textContent = res.data.maxBurst || "-";
+        }
+      });
+    }
+
+    refreshRateBtn.addEventListener("click", loadCurrentRate);
+
+    saveRateBtn.addEventListener("click", () => {
+      const payload = {
+        enabled: rateLimitEnabled.checked,
+        maxRequestsPerMinute: parseInt(maxPerMin.value) || 100,
+        maxBurst: parseInt(maxBurst.value) || 20,
+        whitelist: whitelist.value.split(",").map(s => s.trim()).filter(Boolean),
+      };
+      chrome.runtime.sendMessage({ type: "SET_RATELIMIT", payload }, (res) => {
+        if (res && res.success) {
+          showMsg(rateMsg, "ok", "Rate limit configuration saved!");
+          loadCurrentRate();
+        } else {
+          showMsg(rateMsg, "err", res.error || "Failed to save configuration");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

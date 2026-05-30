@@ -1,0 +1,5 @@
+{
+  "onRequest": "setHeader(\"X-Custom-Header\", \"test-value-123\")",
+  "onResponse": "setResponseHeader(\"X-Proxy-Modified\", \"true\")",
+  "enabled": true
+}

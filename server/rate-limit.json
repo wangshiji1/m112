@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "maxRequestsPerMinute": 100,
+  "maxBurst": 20,
+  "whitelist": [
+    "127.0.0.1",
+    "::1",
+    "::ffff:127.0.0.1"
+  ]
+}

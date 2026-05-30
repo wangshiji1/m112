@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 320px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 16px; background: #1a1a2e; color: #e0e0e0; }
+    h1 { font-size: 15px; margin-bottom: 12px; color: #00d4ff; }
+    .status { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 8px 12px; border-radius: 6px; background: #16213e; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.on { background: #00e676; box-shadow: 0 0 6px #00e676; }
+    .dot.off { background: #ff5252; box-shadow: 0 0 6px #ff5252; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; color: #aaa; margin-bottom: 4px; }
+    .field input { width: 100%; padding: 7px 10px; border: 1px solid #333; border-radius: 4px; background: #16213e; color: #e0e0e0; font-size: 13px; outline: none; }
+    .field input:focus { border-color: #00d4ff; }
+    .btn-row { display: flex; gap: 8px; margin-top: 14px; }
+    button { flex: 1; padding: 8px 0; border: none; border-radius: 5px; font-size: 13px; cursor: pointer; transition: opacity .15s; }
+    button:hover { opacity: .85; }
+    .btn-primary { background: #00d4ff; color: #1a1a2e; font-weight: 600; }
+    .btn-secondary { background: #333; color: #e0e0e0; }
+    .btn-danger { background: #ff5252; color: #fff; }
+    .failed-list { max-height: 160px; overflow-y: auto; margin-top: 10px; }
+    .failed-item { padding: 6px 8px; margin-bottom: 4px; background: #16213e; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; }
+    .failed-item .method { color: #ff9800; font-weight: 600; margin-right: 6px; }
+    .failed-item .url { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .failed-item .replay-btn { background: #00d4ff; border: none; color: #1a1a2e; padding: 2px 8px; border-radius: 3px; cursor: pointer; font-size: 10px; font-weight: 600; margin-left: 6px; }
+    #statusText { font-size: 12px; }
+    .status-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .status-badge { flex: 1; padding: 6px 8px; border-radius: 4px; background: #16213e; font-size: 10px; text-align: center; }
+    .status-badge .label { display: block; color: #888; margin-bottom: 2px; }
+    .status-badge .value { font-weight: 600; }
+    .status-badge.on .value { color: #00e676; }
+    .status-badge.off .value { color: #ff5252; }
+  </style>
+</head>
+<body>
+  <h1>CORS Proxy Helper</h1>
+  <div class="status">
+    <div class="dot" id="dot"></div>
+    <span id="statusText">Checking...</span>
+  </div>
+  <div class="status-row">
+    <div class="status-badge" id="scriptsBadge">
+      <span class="label">Scripts</span>
+      <span class="value" id="scriptsStatus">-</span>
+    </div>
+    <div class="status-badge" id="rateBadge">
+      <span class="label">Rate Limit</span>
+      <span class="value" id="rateStatus">-</span>
+    </div>
+    <div class="status-badge" id="clientsBadge">
+      <span class="label">Clients</span>
+      <span class="value" id="clientsCount">-</span>
+    </div>
+  </div>
+  <div class="field">
+    <label>Proxy Server URL</label>
+    <input type="text" id="proxyUrl" placeholder="http://localhost:9900">
+  </div>
+  <div class="btn-row">
+    <button class="btn-primary" id="saveBtn">Save</button>
+    <button class="btn-secondary" id="checkBtn">Check</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn-secondary" id="settingsBtn">Settings</button>
+    <button class="btn-danger" id="failedBtn">Failed Requests</button>
+  </div>
+  <div class="failed-list" id="failedList" style="display:none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
